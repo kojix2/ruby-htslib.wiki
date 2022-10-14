@@ -1,20 +1,8 @@
 ```mermaid
 classDiagram
-Hts <|-- Bam
-Hts <|-- Bcf
-Hts <|-- Tbx
-LibHTS <.. Hts
-LibHTS <.. Bam
-LibHTS <.. Bcf
-LibHTS <.. Tbx
-LibHTS <.. Faidx
-LibHTS <.. `Bam::Header`
-LibHTS <.. `Bcf::Header`
-LibHTS <.. `Bam::Record`
-LibHTS <.. `Bcf::Record`
-Bam o-- `Bam::Header`
+Bam~Hts~ o-- `Bam::Header`
 Bam o-- `Bam::Record`
-Bcf o-- `Bcf::Header`
+Bcf~Hts~ o-- `Bcf::Header`
 Bcf o-- `Bcf::Record`
 `Bam::Header` o-- `Bam::HeaderRecord`
 `Bcf::Header` o-- `Bcf::HeaderRecord`
@@ -31,8 +19,31 @@ class Bcf{
   +@hts_file : FFI::Struct
   each()
 }
-class Tbx{
+class Tbx~Hts~{
   +@hts_file : FFI::Struct
+}
+class `Bam::Header`{
+  +@sam_hdr : FFI::Struct
+}
+class `Bam::Record` {
+  +@bam1 : FFI::Struct
+  +tid()
+  +tid=()
+  +mtid()
+  +mtid=()
+}
+class `Bcf::Header`{
+  +@bcf_hdr : FFI::Struct
+}
+class `Bcf::Record`{
+  +@bcf1 : FFI::Struct
+}
+class Flag {
+  +@value : Integer
+  +to_s()
+}
+class Cigar {
+  +each()
 }
 class Faidx{
   +@fai
