@@ -31,6 +31,13 @@ class `Bam::Record` {
   +tid=()
   +mtid()
   +mtid=()
+  +pos()
+  +pos=()
+  +mpos()
+  +mpos=()
+  +bin()
+  +bin=()
+  +endpos
 }
 class `Bcf::Header`{
   +@bcf_hdr : FFI::Struct
